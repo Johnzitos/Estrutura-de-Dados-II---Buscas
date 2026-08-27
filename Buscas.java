@@ -108,7 +108,7 @@ public class Buscas {
 
             } 
             
-            else if (opcao == 4) {
+else if (opcao == 4) {
 
                 System.out.println("Criando o Vetor de 100.000...");
                 int[] vetor = new int[100000];
@@ -116,30 +116,55 @@ public class Buscas {
                 
                 for(int i = 0; i < vetor.length; i++){
                     vetor[i] = gerador.nextInt(10001);
-                    
                 }
+                
                 System.out.println("Digite o valor que voce deseja buscar:");
                 int chave = leitor.nextInt();
-               
                 
                 long tempoInicioC = System.nanoTime();
  
                 Arrays.sort(vetor);
-                int posicaoEncontrada =  Arrays.binarySearch(vetor, chave);
-        
- 
                 
-                long tempoTotalC = System.nanoTime()- tempoInicioC;
+                int esq = 0;
+                int dir = vetor.length - 1;
+                int posicaoEncontrada = -1;
+                
+                while (esq <= dir) {
+                    int meio = esq + (dir - esq) / 2;
+                    if (vetor[meio] == chave) {
+                        posicaoEncontrada = meio;
+                        break;
+                    } else if (vetor[meio] < chave) {
+                        esq = meio + 1;
+                    } else {
+                        dir = meio - 1;
+                    }
+                }
+                
+                long tempoTotalC = System.nanoTime() - tempoInicioC;
                 
                 long tempoInicioS = System.nanoTime();
                 
-               Arrays.binarySearch(vetor, chave);
-               long tempoTotalS = System.nanoTime() - tempoInicioS;
+                esq = 0;
+                dir = vetor.length - 1;
                 
-                 boolean encontrado = posicaoEncontrada >= 0;
-                 System.out.println("O valor foi encontrado? " + encontrado);
-                System.out.println("O tempo de execução com etapa de ordenação foi de " + tempoTotalC);
-                System.out.println("O tempo de execução sem etapa de ordenação foi de " + tempoTotalS);
+                while (esq <= dir) {
+                    int meio = esq + (dir - esq) / 2;
+                    if (vetor[meio] == chave) {
+                        break;
+                    } else if (vetor[meio] < chave) {
+                        esq = meio + 1;
+                    } else {
+                        dir = meio - 1;
+                    }
+                }
+                
+                long tempoTotalS = System.nanoTime() - tempoInicioS;
+                
+                boolean encontrado = posicaoEncontrada >= 0;
+                System.out.println("O valor foi encontrado? " + encontrado);
+                System.out.println("O tempo de execucao com etapa de ordenacao foi de " + tempoTotalC);
+                System.out.println("O tempo de execucao sem etapa de ordenacao foi de " + tempoTotalS);
             
             } 
             
